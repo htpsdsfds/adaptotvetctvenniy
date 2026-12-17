@@ -38,6 +38,7 @@
     font-size: 2.4rem;
     font-weight: 700;
     text-align: center;
+    margin-top: -50px;
     opacity: 0;
     transform: translateY(-20px);
     animation: appear 0.9s ease forwards;
@@ -67,7 +68,7 @@
     opacity: 0;
     transform: translateY(30px);
     animation: appear 0.8s ease forwards;
-    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease;
   }
   .btn img {
     width: 54px;
@@ -79,26 +80,38 @@
     transition: transform 0.3s ease;
   }
   .btn:hover {
-    transform: translateY(-6px) scale(1.04);
-    background: rgba(255, 255, 255, 0.12);
-    border-color: rgba(120, 190, 255, 0.7);
-    box-shadow: 0 12px 34px rgba(80, 160, 255, 0.35);
+    transform: translateY(-8px) scale(1.07);
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 0 28px rgba(255, 255, 255, 0.55), 0 16px 40px rgba(255, 255, 255, 0.2);
   }
   .btn:hover img { transform: scale(1.1) rotate(-4deg); }
-  .btn:active { transform: translateY(-2px) scale(1.01); }
-  .btn.one { animation-delay: 0.5s; }
-  .btn.two { animation-delay: 0.7s; }
+  .btn:active { transform: translateY(-3px) scale(1.02); }
+
+  /* біле підсвічування кнопок: постійне м'яке сяйво, що пульсує */
+  .btn.one, .btn.two {
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.25);
+  }
+  .btn.one { animation: appear 0.8s ease 0.5s forwards, glow 3s ease-in-out 1.4s infinite; }
+  .btn.two { animation: appear 0.8s ease 0.7s forwards, glow 3s ease-in-out 1.6s infinite; }
+  .btn.one:hover, .btn.two:hover { animation-play-state: running, paused; }
+
   .btn.small {
     width: auto;
     padding: 10px 18px;
     font-size: 0.95rem;
     border-radius: 999px;
-    margin-top: 8px;
+    margin-top: 60px;
     animation-delay: 0.95s;
   }
   .btn.small img { width: 30px; height: 30px; }
   @keyframes appear {
     to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glow {
+    0%, 100% { box-shadow: 0 0 10px rgba(255, 255, 255, 0.2); }
+    50% { box-shadow: 0 0 26px rgba(255, 255, 255, 0.6); }
   }
 </style>
 </head>
