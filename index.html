@@ -34,11 +34,17 @@
     align-items: center;
     gap: 18px;
   }
+  .header {
+    position: relative;
+    top: -90px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
   h1 {
     font-size: 2.4rem;
     font-weight: 700;
     text-align: center;
-    margin-top: -50px;
     opacity: 0;
     transform: translateY(-20px);
     animation: appear 0.9s ease forwards;
@@ -102,7 +108,11 @@
     padding: 10px 18px;
     font-size: 0.95rem;
     border-radius: 999px;
-    margin-top: 60px;
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    margin-left: -85px;
+    z-index: 2;
     animation-delay: 0.95s;
   }
   .btn.small img { width: 30px; height: 30px; }
@@ -119,8 +129,10 @@
 <canvas id="snow"></canvas>
 
 <div class="content">
-  <h1>Привіт 👋</h1>
-  <p class="subtitle">Обери, куди тобі потрібно</p>
+  <div class="header">
+    <h1>Привіт 👋</h1>
+    <p class="subtitle">Обери, куди тобі потрібно</p>
+  </div>
 
   <a class="btn one" href="https://t.me/ТУТ_КАНАЛ_1" target="_blank" rel="noopener">
     <img src="avatar1.jpg" alt="">
@@ -150,14 +162,14 @@
   window.addEventListener('resize', resize);
   resize();
 
-  const COUNT = 110;
+  const COUNT = 90;
   for (let i = 0; i < COUNT; i++) {
     flakes.push({
       x: Math.random() * w,
       y: Math.random() * h,
       r: Math.random() * 2.8 + 0.8,
-      speed: Math.random() * 0.9 + 0.3,
-      drift: Math.random() * 0.6 - 0.3,
+      speed: Math.random() * 0.35 + 0.15,
+      drift: Math.random() * 0.3 - 0.15,
       phase: Math.random() * Math.PI * 2,
       alpha: Math.random() * 0.5 + 0.4
     });
@@ -167,8 +179,8 @@
     ctx.clearRect(0, 0, w, h);
     for (const f of flakes) {
       f.y += f.speed;
-      f.phase += 0.012;
-      f.x += f.drift + Math.sin(f.phase) * 0.4;
+      f.phase += 0.006;
+      f.x += f.drift + Math.sin(f.phase) * 0.25;
       if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
       if (f.x > w + 5) f.x = -5;
       if (f.x < -5) f.x = w + 5;
